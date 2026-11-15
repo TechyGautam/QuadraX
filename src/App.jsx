@@ -1,5 +1,6 @@
-
+import { useState } from 'react';
 import './App.css';
+import Login from './Login';
 
 const bloodGroups = [
   { name: 'A+', color: '#F5D76E' },
@@ -13,7 +14,8 @@ const bloodGroups = [
 ];
 
 function App() {
-
+  
+  const [showLogin, setShowLogin] = useState(false);
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -28,8 +30,11 @@ function App() {
     );
   };
 
+  if (showLogin) {
+  return <Login />;
+}
   return (
-    <div className="app">
+      <div className="app">
       <nav className="navbar">
         
 <h2 className="logo">
@@ -50,8 +55,17 @@ function App() {
         </div>
 
         <div className="nav-buttons">
-          <a href="#login" className="login-btn">Login</a>
-          <a href="#register" className="register-btn">Register</a>
+<a
+  href="#login"
+  className="login-btn"
+  onClick={(event) => {
+    event.preventDefault();
+    setShowLogin(true);
+  }}
+>
+  Login
+</a>         
+ <a href="#register" className="register-btn">Register</a>
         </div>
       </nav>
 
